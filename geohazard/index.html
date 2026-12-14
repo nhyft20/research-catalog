@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<base href="../">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Indonesia in Scopus: Geohazard Case</title>
+<style>
+:root{--bg:#eef4f5;--card:#fff;--fg:#10273b;--mut:#56697a;--line:#d3e0e3;--acc:#0f6e7c;--soft:#dcefed;--go:#c2432c;--deep:#10273b;--mark:#ffe79a;--serif:Charter,"Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1821;--card:#14242f;--fg:#e4eef2;--mut:#94a9b6;--line:#253a47;--acc:#5cc2cb;--soft:#17353d;--go:#d65a42;--deep:#173144;--mark:#665213}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+header,main,footer,#home,.top{max-width:1180px;margin:auto;padding:10px 16px}h1{font:700 24px/1.2 var(--serif);margin:2px 0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:14px 0 6px}
+.mut{color:var(--mut);font-size:12.5px}a{color:var(--acc)}.top{display:flex;justify-content:flex-end;gap:6px;padding-bottom:0}
+button,select,input,a.btn{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 11px}
+a.btn{text-decoration:none;display:inline-block}button{cursor:pointer}button:hover:not(:disabled),a.btn:hover{border-color:var(--acc)}button.on{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--go);border-color:var(--go);color:#fff;font-weight:600}button.link{border:0;background:none;color:var(--acc);text-decoration:underline;padding:2px 4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#tabs{border-bottom:1px solid var(--line);gap:2px;margin-bottom:0}#tabs button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;color:var(--mut)}#tabs button.on{color:var(--fg);border-bottom-color:var(--go);font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+.big{font-size:22px;font-weight:600}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+table{border-collapse:collapse;width:100%}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}tr.go{cursor:pointer}tr.go:hover{background:var(--soft)}
+.stack{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:2px 0 8px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+/* search */
+.searchbox{background:var(--deep);border-radius:12px;padding:16px;color:#dbe8ee}
+#sf{display:flex;gap:8px;align-items:stretch}#sf input,#sf select{font-size:16px;padding:10px 12px;border-color:transparent}
+.inwrap{flex:1;position:relative;min-width:0}#q{width:100%}#sf button.go{padding:10px 22px}
+#hint{font-size:13px;margin-top:8px;min-height:20px}#hint button.link{color:#8fe0e6;font-size:13px}
+#sug{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(4,20,35,.28);padding:6px;max-height:60vh;overflow:auto}
+.sughead{font-size:12px;color:var(--mut);padding:2px 8px}.sugrow{display:flex;gap:10px;width:100%;text-align:left;border:0;align-items:baseline;padding:7px 8px}.sugrow:hover,.sugrow.sel{background:var(--soft)}
+.sugrow .sk{flex:0 0 84px;font-size:12px;color:var(--mut)}.sugrow .fc{margin-left:auto}
+.start{margin-top:14px}.examples{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ex{text-align:left;padding:12px 14px}.ex b{display:block;font-family:var(--serif);font-size:17px}.ex span{color:var(--mut);font-size:12.5px}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+#filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px 10px}
+.fhead{display:flex;justify-content:space-between;align-items:center;padding:6px 0}.fhead button{display:none}.fnote{margin-bottom:4px}
+.fg{border-top:1px solid var(--line)}.fh{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:9px 0;font-weight:600;text-align:left}
+.fb{padding-bottom:8px}.ffind{width:100%;margin-bottom:4px;font-size:13px;padding:4px 8px}
+.fr{display:flex;gap:7px;align-items:flex-start;position:relative;padding:3px 4px;font-size:13px;cursor:pointer;border-radius:4px;isolation:isolate}
+.fr i{position:absolute;left:0;top:2px;bottom:2px;background:var(--soft);z-index:-1;border-radius:4px}.fr:hover{box-shadow:inset 0 0 0 1px var(--acc)}
+.fr input{margin:3px 0 0;padding:0;accent-color:var(--acc)}.fn{flex:1;min-width:0;overflow-wrap:anywhere}.fc{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yr{display:flex;gap:6px}.yr select{flex:1;min-width:0;font-size:13px;padding:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#sum{margin-right:auto}#sum b{font:700 22px var(--serif)}#fbtn{display:none}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#chips:empty{display:none}.chip{background:var(--soft);border-radius:20px;font-size:13px;padding:3px 11px;text-align:left}
+.years{display:flex;gap:2px;height:64px;margin-top:8px}.yb{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;align-items:flex-end;border-radius:2px}
+.yb i{width:100%;background:var(--acc);opacity:.55;border-radius:2px 2px 0 0}.yb:hover i,.yb.on i{opacity:1}.yb.on i{background:var(--go)}.yb:hover{background:var(--soft)}
+.yaxis{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px;margin-bottom:8px}
+.rec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--g);border-radius:8px;padding:12px 14px;margin-bottom:10px;overflow-wrap:anywhere}
+.rec h3{font:700 17px/1.35 var(--serif);margin:0 0 4px}.rec h3 a{color:var(--fg);text-decoration:none}.rec h3 a:hover{color:var(--acc);text-decoration:underline}
+.au{font-size:13.5px}.src{font-size:13px;color:var(--mut);margin:3px 0}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px;margin:2px 4px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:flex-start;font-size:13px}.acts button,.acts a.btn{padding:4px 10px}
+.acts details{display:contents}.acts summary{cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:4px 10px;list-style:none}.acts summary::-webkit-details-marker{display:none}.acts details[open] summary{background:var(--soft)}
+.more{flex-basis:100%;order:2;color:var(--mut);padding-top:4px}.more img{display:block;margin-top:6px}
+.abs{font:15px/1.65 var(--serif);max-width:72ch;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.aulist summary{cursor:pointer}mark{background:var(--mark);color:inherit;border-radius:2px}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:12px 0}.empty{padding:30px 0;text-align:center}
+/* guide */
+.guide{max-width:820px}.guide details{margin:12px 0}.guide li{margin:4px 0}.guide summary{cursor:pointer}
+.steps{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));counter-reset:s}
+.steps li{counter-increment:s;background:var(--soft);border-radius:8px;padding:10px 12px}.steps b{display:block;font:700 18px var(--serif)}.steps b::before{content:counter(s) ". "}
+.tips code{font-size:13.5px;background:var(--soft);padding:1px 6px;border-radius:4px}
+@media(max-width:820px){#sf{flex-wrap:wrap}#sf select{order:2;flex:1}#sf .inwrap{flex:1 0 100%}#sf button.go{order:3}
+.layout{display:block}#fbtn{display:inline-block}
+#filters{display:none}#filters.open{display:block;position:fixed;inset:0;z-index:20;overflow:auto;border:0;border-radius:0;padding:0 16px 24px}
+.fhead{position:sticky;top:0;background:var(--card);z-index:2;padding:10px 0}.fhead button{display:inline-block}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<div class="top"><button data-lang="en">English</button><button data-lang="id">Bahasa Indonesia</button></div>
+<div id="home"><h1 data-t="title"></h1><p data-t="intro"></p>
+<div class="grid">
+<form id="gate" class="card"><h2 data-t="have"></h2><div class="bar"><input id="pw" type="password" autocomplete="current-password" required data-ph="pw"><button data-t="open"></button></div><div id="gmsg" class="mut"></div></form>
+<div class="card"><h2 data-t="need"></h2><p data-t="needText"></p><div class="bar"><a class="btn" data-mail="req" data-t="req"></a><button type="button" data-copy data-t="copy"></button></div><div class="mut" data-contact></div></div>
+<div class="card"><h2 data-t="sugtitle"></h2><div class="bar"><a class="btn" data-mail="sug" data-t="suggest"></a></div><div class="mut" data-contact></div></div>
+</div>
+<div class="card"><h2 data-t="guide"></h2><div class="guide" data-guide></div></div>
+</div>
+<div id="app" hidden><header><h1 data-t="title"></h1><div class="mut" id="built"></div><div class="bar" id="lens"></div><div class="bar" id="tabs"></div></header>
+<main id="main"></main>
+<footer><a class="btn" data-mail="sug" data-t="suggest"></a> <span class="mut" data-contact></span></footer></div>
+<script type="text/plain" id="code">
+"use strict";
+const COL=["#0f6e7c","#d4503e","#8a6bbe"],QC=["#b8bfc7","#2e8b57","#d4b106","#e07a1f","#c0392b"];
+let NAMES=tx("groups");
+const $=s=>document.querySelector(s),LOC=()=>LANG==="id"?"id-ID":"en-US",fmt=n=>n.toLocaleString(LOC());
+const dec1=v=>v.toLocaleString(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const YEARS=[...new Set(Object.keys(AGG.Y).map(k=>+k.split("_")[1]))].sort((a,b)=>a-b);
+const yl=y=>y===1989?"≤1989":String(y),pct=(a,b)=>b?dec1(100*a/b)+"%":"–";
+const S={tab:"search",on:[true,true,true],list:"src",y1:YEARS[0],y2:YEARS[YEARS.length-1],filter:""};
+const F={haz:"all",q:"",f:"all",y1:"",y2:"",sort:"",off:0,ent:"",elist:"",ename:"",go:false};
+const on=()=>[0,1,2].filter(s=>S.on[s]);
+const dot=s=>`<span class="dot" style="background:${COL[s]}"></span>`;
+function total(s,y1=-1,y2=9999){const t={n:0,c:0,o:0,i:0,q:[0,0,0,0,0],d:{},s:{}};
+ for(const y of YEARS){if(y<y1||y>y2)continue;const a=AGG.Y[s+"_"+y];if(!a)continue;
+  t.n+=a.n;t.c+=a.c;t.o+=a.o;t.i+=a.i;a.q.forEach((v,j)=>t.q[j]+=v);
+  for(const k in a.d)t.d[k]=(t.d[k]||0)+a.d[k];for(const k in a.s)t.s[k]=(t.s[k]||0)+a.s[k];}
+ return t}
+function topN(list,s,y1,y2,limit){const out=[];
+ for(const o of AGG[list]){let n=0;for(let y=y1;y<=y2;y++)n+=o.c[s+"_"+y]||0;if(n)out.push({k:o.k,n,o})}
+ return out.sort((a,b)=>b.n-a.n).slice(0,limit)}
+function lineChart(title,val,isPct){const ys=YEARS.filter(y=>y>=2000&&y<=2026),W=560,H=200,L=44,B=18;
+ const data=on().map(s=>({s,v:ys.map(y=>{const a=AGG.Y[s+"_"+y];return a?val(a):0})}));
+ const max=Math.max(1e-9,...data.flatMap(d=>d.v));
+ const x=i=>L+i*(W-L-8)/(ys.length-1),yy=v=>H-B-v/max*(H-B-10);
+ const lab=v=>isPct?(v*100).toFixed(0)+"%":fmt(Math.round(v));
+ let g=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-8}" y1="${yy(max*f)}" y2="${yy(max*f)}" stroke="var(--line)"/><text x="${L-4}" y="${yy(max*f)+4}" text-anchor="end">${lab(max*f)}</text>`).join("");
+ g+=ys.map((y,i)=>i%5?"":`<text x="${x(i)}" y="${H-4}" text-anchor="middle">${y}</text>`).join("");
+ g+=data.map(d=>`<polyline fill="none" stroke="${COL[d.s]}" stroke-width="2" points="${d.v.map((v,i)=>x(i)+","+yy(v)).join(" ")}"/>`+
+  d.v.map((v,i)=>`<circle cx="${x(i)}" cy="${yy(v)}" r="4" fill="transparent"><title>${esc(NAMES[d.s])}, ${ys[i]}: ${isPct?dec1(v*100)+"%":fmt(v)}</title></circle>`).join("")).join("");
+ return `<div class="card"><h2>${title}</h2><svg viewBox="0 0 ${W} ${H}">${g}</svg></div>`}
+function overview(){
+ let h=`<div class="grid">`+on().map(s=>{const t=total(s);return `<div class="card">${dot(s)}${esc(NAMES[s])}<div class="big">${fmt(t.n)}</div>
+  <div class="mut">${fmt(t.c)} ${tx("citations")} · ${tx("oa")} ${pct(t.o,t.n)} · ${tx("intl")} ${pct(t.i,t.n)}</div></div>`}).join("")+`</div>`;
+ h+=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))">`+lineChart(tx("c1"),a=>a.n)+lineChart(tx("c2"),a=>a.o/a.n,true)+lineChart(tx("c3"),a=>a.i/a.n,true)+lineChart(tx("c4"),a=>a.q[1]/a.n,true)+`</div>`;
+ h+=`<div class="card"><h2>${tx("qtitle")}</h2><div class="mut">${tx("qnote")}</div>`+
+  on().map(s=>{const t=total(s);return `<div>${dot(s)}${esc(NAMES[s])}</div><div class="stack">`+[1,2,3,4,0].map(q=>`<div style="width:${100*t.q[q]/(t.n||1)}%;background:${QC[q]}" title="${q?"Q"+q:tx("noq")}: ${fmt(t.q[q])} (${pct(t.q[q],t.n)})"></div>`).join("")+`</div>`}).join("")+
+  `<div class="mut">${[1,2,3,4].map(q=>`<span class="dot" style="background:${QC[q]}"></span>Q${q} `).join(" ")}</div></div><br>`;
+ const tots=on().map(s=>total(s));
+ const tbl=(title,keys,name,get)=>`<div class="card"><h2>${title}</h2><table><tr><th></th>${on().map(s=>`<th class="n">${dot(s)}</th>`).join("")}</tr>`+
+  keys.map(k=>`<tr><td>${esc(name(k))}</td>${tots.map(t=>`<td class="n">${pct(get(t)[k]||0,t.n)}</td>`).join("")}</tr>`).join("")+`</table></div>`;
+ const ST=tx("st");
+ h+=`<div class="grid">`+tbl(tx("doctypes"),AGG.dt.map((_,i)=>String(i)).slice(0,10),i=>AGG.dt[i],t=>t.d)+tbl(tx("sjrstatus"),Object.keys(ST),k=>ST[k],t=>t.s)+`</div>`;
+ h+=`<div class="mut">${esc(tx("incomplete").replace("{d}",AGG.built))}</div>`;
+ $("#main").innerHTML=h}
+function yearBar(){const opt=sel=>YEARS.map(y=>`<option value="${y}"${y===sel?" selected":""}>${yl(y)}</option>`).join("");
+ return `<select data-s="list">${Object.entries(tx("lists")).map(([k,v])=>`<option value="${k}"${S.list===k?" selected":""}>${v}</option>`).join("")}</select>
+  ${tx("from")} <select data-s="y1">${opt(S.y1)}</select> ${tx("to")} <select data-s="y2">${opt(S.y2)}</select>`}
+function compare(){let h=`<div class="bar">${yearBar()}</div><div class="grid">`;
+ for(const s of on()){const t=total(s,S.y1,S.y2);
+  h+=`<div class="card"><h2>${dot(s)}${esc(NAMES[s])}</h2><div class="mut">${fmt(t.n)} ${tx("records")}</div><table>`+
+   topN(S.list,s,S.y1,S.y2,25).map(r=>`<tr class="go" data-k="${esc(r.k)}" data-sc="${s}"><td>${esc(r.k)}</td><td class="n">${fmt(r.n)}<div class="mut">${pct(r.n,t.n)}</div></td></tr>`).join("")+`</table></div>`}
+ $("#main").innerHTML=h+`</div><div class="mut">${tx("drawn")}</div>`}
+function spark(o){const ys=YEARS.filter(y=>y>=S.y1&&y<=S.y2),v=ys.map(y=>on().reduce((a,s)=>a+(o.c[s+"_"+y]||0),0)),m=Math.max(1,...v),w=Math.max(1,ys.length);
+ return `<svg viewBox="0 0 ${w*4} 20" preserveAspectRatio="none" style="width:130px;height:20px">${v.map((n,i)=>`<rect x="${i*4}" y="${20-n/m*20}" width="3" height="${n/m*20}" fill="var(--acc)"/>`).join("")}</svg>`}
+function exploreRows(){const q=S.filter.toLowerCase(),out=[];
+ for(const o of AGG[S.list]){if(q&&!o.k.toLowerCase().includes(q))continue;let n=0;for(const s of on())for(let y=S.y1;y<=S.y2;y++)n+=o.c[s+"_"+y]||0;if(n)out.push({o,n})}
+ out.sort((a,b)=>b.n-a.n);
+ $("#xr").innerHTML=`<tr><th>#</th><th>${tx("name")}</th>${S.list==="src"?`<th>${tx("latestsjr")}</th>`:""}<th class="n">${tx("records")}</th><th>${tx("trend")}</th></tr>`+
+  out.slice(0,100).map((r,i)=>`<tr class="go" data-k="${esc(r.o.k)}"><td class="mut">${i+1}</td><td>${esc(r.o.k)}</td>${S.list==="src"?`<td>${esc((r.o.x||[])[0]||"–")} <span class="mut">${esc((r.o.x||[])[1]||"")}</span></td>`:""}<td class="n">${fmt(r.n)}</td><td>${spark(r.o)}</td></tr>`).join("")}
+function explore(){$("#main").innerHTML=`<div class="bar">${yearBar()}<input id="xf" placeholder="${esc(tx("filter"))}" value="${esc(S.filter)}"></div><div class="card"><table id="xr"></table></div>`;
+ $("#xf").oninput=e=>{S.filter=e.target.value;exploreRows()};exploreRows()}
+function guidePage(){$("#main").innerHTML=`<div class="card"><h2>${tx("guide")}</h2><div class="guide">${GUIDE[LANG]}</div></div>`}
+// ---- search index
+let WOS={},seq=0,ATT=null,DIR=null,Q=null;
+const jn=s=>String(s).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
+fetch("wos_ids.csv").then(r=>r.ok?r.text():"").then(t=>{for(const l of t.split(/\r?\n/).slice(1)){const i=l.lastIndexOf(",");if(i>0&&/^\d+$/.test(l.slice(i+1).trim()))WOS[jn(l.slice(0,i))]=l.slice(i+1).trim()}}).catch(()=>{});
+const STOP=new Set("a an and are as at be by for from in into is it of on or that the to with".split(" "));
+const norm=s=>String(s).normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase();
+const words=s=>norm(s).match(/[\p{L}\p{N}]+/gu)||[];
+const MASK={all:127,title:1,authors:2,kw:4,tk:5,abs:64,source:8,inst:16,ctry:32};
+const ENT={src:"=s:",kw:"=k:",inst:"=i:",ctry:"=c:"};
+const KEYS="eid scope year title authors n_auth source issn dtype cited doi oa kw inst ctry pubq lastq lastv st".split(" ");
+async function attrs(){if(ATT)return ATT;const b=(await dec("att")).buffer,n=META.n,u=k=>new Uint8Array(b,k*n,n);
+ return ATT={year:new Uint16Array(b,0,n),scope:u(2),pq:u(3),lq:u(4),dt:u(5),oa:u(6)}}
+const CH=new Map();
+function chunk(i){if(!CH.has(i)){const p=dec("i"+i).then(b=>{const hl=new DataView(b.buffer).getUint32(0,true),m=new Map();let o=4+hl;
+   for(const[t,n,len]of JSON.parse(text.decode(b.subarray(4,4+hl)))){m.set(t,[o,n,len]);o+=len+n}return{b,m}});
+  p.catch(()=>CH.delete(i));CH.set(i,p);if(CH.size>60)CH.delete(CH.keys().next().value)}return CH.get(i)}
+function locate(t){let lo=0,hi=DIR.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(DIR[m]<=t){r=m;lo=m+1}else hi=m-1}return r}
+function addPost(c,t,fm,out){const[o,n,len]=c.m.get(t);let p=o,id=0;const mo=o+len;
+ for(let k=0;k<n;k++){let v=0,s=0,x;do{x=c.b[p++];v|=(x&127)<<s;s+=7}while(x&128);id+=v;if(!fm||c.b[mo+k]&fm)out[id]=1}}
+async function lookup(term,fm,prefix){if(!DIR)DIR=await decJSON("dir");const out=new Uint8Array(META.n);const a=locate(term);let b=a;
+ if(prefix){while(b+1<DIR.length&&DIR[b+1].startsWith(term))b++;if(term.length<3||b-a>25){b=a;prefix=false}}
+ for(let i=a;i<=b;i++){const c=await chunk(i);
+  if(prefix){for(const t of c.m.keys())if(t.startsWith(term))addPost(c,t,fm,out)}else if(c.m.has(term))addPost(c,term,fm,out)}
+ return out}
+const RB=new Map();
+function block(i){if(!RB.has(i)){const p=decJSON("r"+i);p.catch(()=>RB.delete(i));RB.set(i,p);if(RB.size>1200)RB.delete(RB.keys().next().value)}return RB.get(i)}
+async function records(ids){const need=[...new Set(ids.map(i=>Math.floor(i/META.block)))],got=new Map();let k=0;
+ await Promise.all(Array.from({length:8},async()=>{while(k<need.length){const b=need[k++];got.set(b,await block(b))}}));
+ return ids.map(i=>{const row=got.get(Math.floor(i/META.block))[i%META.block],o=Object.fromEntries(KEYS.map((key,j)=>[key,row[j]]));o.i=i;return o})}
+// ---- abstracts: stored whole in small blocks (on the abstract site, META.absbase); fetched only when asked for
+const AB=new Map();
+function ablock(j){if(!AB.has(j)){const p=decJSON("a"+j);p.catch(()=>AB.delete(j));AB.set(j,p);if(AB.size>800)AB.delete(AB.keys().next().value)}return AB.get(j)}
+async function abstracts(ids){const need=[...new Set(ids.map(i=>Math.floor(i/META.ablock)))],got=new Map();let k=0;
+ await Promise.all(Array.from({length:8},async()=>{while(k<need.length){const b=need[k++];try{got.set(b,await ablock(b))}catch{got.set(b,null)}}}));
+ return ids.map(i=>{const b=got.get(Math.floor(i/META.ablock));return b?b[i%META.ablock]:null})}
+// ---- geohazard case: only records whose title or author keywords name a geological hazard.
+// "|" separates alternatives; words inside one alternative must all appear; each word matches as a word start.
+const HAZ={eq:"earthquake|seismicity|seismotectonic|paleoseism|coseismic|aftershock|megathrust|seismic hazard|seismic risk|seismic vulnerability|seismic microzonation|ground acceleration",
+ ts:"tsunami",
+ vo:"volcano|volcan eruption|volcan hazard|lahar|pyroclastic",
+ ls:"landslide|rockfall|debris flow|slope failure|slope stability",
+ lq:"soil liquefaction|sand liquefaction|liquefaction earthquake|liquefaction seismic|liquefaction cyclic",
+ su:"land subsidence|ground subsidence|sinkhole"};
+const HM={};
+function hazMask(k){if(!HM[k]){HM[k]=(async()=>{const out=new Uint8Array(META.n);
+  for(const rule of (k==="all"?Object.values(HAZ).join("|"):HAZ[k]).split("|")){let m=null;
+   for(const w of rule.split(" ")){const x=await lookup(w,MASK.tk,true);if(!m)m=x;else for(let i=0;i<m.length;i++)m[i]&=x[i]}
+   for(let i=0;i<m.length;i++)out[i]|=m[i]}
+  return out})();HM[k].catch(()=>delete HM[k])}return HM[k]}
+// ---- text match (which records contain the words)
+async function find(){
+ await attrs();const phrases=[],terms=[],look=[];
+ for(const m of F.q.matchAll(/"([^"]+)"|([^\s"]+)/g)){const ws=words(m[1]||m[2]);if(!ws.length)continue;
+  if(m[1])phrases.push(" "+ws.join(" ")+" ");
+  for(const w of ws)if(w.length>1&&!STOP.has(w)){look.push([w,!m[1]])}}
+ if(F.q.trim()&&!look.length)throw new Error(tx("needword"));
+ let cand=(await hazMask(F.haz)).slice();const and=m=>{if(!cand)cand=m;else for(let i=0;i<m.length;i++)cand[i]&=m[i]};
+ if(F.ent)and(await lookup(F.ent,0,false));
+ for(const[w,prefix]of look){terms.push([w,prefix&&w.length>=3]);and(await lookup(w,MASK[F.f],prefix))}
+ return{cand,phrases,terms,field:F.f,ids:[],ok:[],pos:0}}
+function hasPhrase(r,q,ab){const get={title:["title"],authors:["authors"],kw:["kw"],tk:["title","kw"],source:["source"],inst:["inst"],ctry:["ctry"],abs:[]}[q.field]||["title","authors","kw","source","inst","ctry"];
+ const hay=get.map(k=>" "+words(r[k]).join(" ")+" ");if(ab)hay.push(" "+words(ab).join(" ")+" ");return q.phrases.every(p=>hay.some(h=>h.includes(p)))}
+async function ensure(q,n){const wantAb=q.field==="all"||q.field==="abs";     // phrases are checked in the record fields and in the whole abstract
+ while(q.phrases.length&&q.ok.length<n&&q.pos<q.ids.length&&q.pos<5000){const part=q.ids.slice(q.pos,q.pos+100),rs=await records(part);
+  const ok=rs.map(r=>q.field!=="abs"&&hasPhrase(r,q,""));
+  if(wantAb){const todo=part.map((_,i)=>i).filter(i=>!ok[i]),ab=await abstracts(todo.map(i=>part[i]));todo.forEach((i,j)=>{if(ab[j]&&hasPhrase(rs[i],q,ab[j]))ok[i]=true})}
+  part.forEach((id,i)=>{if(ok[i])q.ok.push(id)});q.pos+=part.length}}
+// ---- filters
+const FILEF=["aff","cat","source","author","kw","ctry","lang"];
+const ORDER=["group","year","aff","cat","dt","source","author","kw","ctry","pq","lq","oa","lang"];
+const OABIT=[16,1,2,4,8];
+const SEL={},OPEN={group:true,year:true,aff:true},FQ={},FN={},COLS={},COLP={};
+const has=k=>!FILEF.includes(k)||(META.facets||[]).includes(k);
+function column(k){if(!COLP[k]){COLP[k]=dec("f_"+k).then(b=>{const hl=new DataView(b.buffer).getUint32(0,true),names=JSON.parse(text.decode(b.subarray(4,4+hl))),n=META.n;let o=4+hl;o+=o&1;
+   const cnt=new Uint16Array(b.buffer.slice(o,o+2*n)),val=new Uint16Array(b.buffer.slice(o+2*n)),off=new Uint32Array(n+1);
+   for(let i=0;i<n;i++)off[i+1]=off[i]+cnt[i];return COLS[k]={names,off,val}});COLP[k].catch(()=>delete COLP[k])}return COLP[k]}
+function staticNames(k){return k==="dt"?AGG.dt:k==="pq"||k==="lq"?["Q1","Q2","Q3","Q4",tx("noq")]:k==="oa"?tx("access").slice(1).map(x=>x[1]):[]}
+const namesOf=k=>FILEF.includes(k)?COLS[k].names:staticNames(k);
+const label=(k,v)=>k==="author"?v.replace(/\s*\(\d+\)$/,""):v;
+function values(k){const a=ATT;
+ if(k==="dt")return(i,f)=>{if(a.dt[i]<AGG.dt.length)f(a.dt[i])};
+ if(k==="pq"||k==="lq"){const c=a[k];return(i,f)=>f(c[i]?c[i]-1:4)}
+ if(k==="oa")return(i,f)=>{const o=a.oa[i];if(!o){f(5);return}for(let j=0;j<5;j++)if(o&OABIT[j])f(j)};
+ const c=COLS[k];return(i,f)=>{for(let j=c.off[i],e=c.off[i+1];j<e;j++)f(c.val[j])}}
+// Values ticked inside one filter are alternatives (OR); different filters must all match (AND).
+// Each filter's counts ignore its own ticks, so the other choices stay visible (as in Scopus).
+function apply(q){const a=ATT,n=META.n,y1=+F.y1||0,y2=+F.y2||65535,active=[],tal=[],counts={};
+ if(S.on.includes(false))active.push(["group",i=>S.on[a.scope[i]]]);
+ if(F.y1||F.y2)active.push(["year",i=>a.year[i]>=y1&&a.year[i]<=y2]);
+ for(const k of ORDER){const s=SEL[k];if(!s||!s.size||(FILEF.includes(k)&&!COLS[k]))continue;
+  const v=values(k),flag=new Uint8Array(65536);for(const x of s)flag[x]=1;let hit=false;const mark=x=>{if(flag[x])hit=true};
+  active.push([k,i=>{hit=false;v(i,mark);return hit}])}
+ for(const k of ORDER){if(!OPEN[k]||k==="group"||k==="year"||(FILEF.includes(k)&&!COLS[k]))continue;
+  const c=new Uint32Array(namesOf(k).length),v=values(k),add=x=>{c[x]++};counts[k]=c;tal.push([k,i=>v(i,add)])}
+ const grp=[0,0,0],yr=new Map(),ids=[],cand=q.cand,addYear=i=>yr.set(a.year[i],(yr.get(a.year[i])||0)+1);
+ for(let i=0;i<n;i++){if(cand&&!cand[i])continue;let miss=0,mk="";
+  for(let j=0;j<active.length;j++)if(!active[j][1](i)){mk=active[j][0];if(++miss>1)break}
+  if(miss>1)continue;
+  if(!miss){ids.push(i);grp[a.scope[i]]++;addYear(i);for(let j=0;j<tal.length;j++)tal[j][1](i)}
+  else if(mk==="group")grp[a.scope[i]]++;else if(mk==="year")addYear(i);
+  else for(let j=0;j<tal.length;j++)if(tal[j][0]===mk)tal[j][1](i)}
+ if(F.sort==="year")ids.sort((i,j)=>a.year[j]-a.year[i]||i-j);
+ Object.assign(q,{ids,grp,yr,counts,ok:q.phrases.length?[]:ids,pos:0})}
+function resetFilters(){for(const k in SEL)delete SEL[k];F.y1=F.y2="";F.ent="";S.on=[true,true,true]}
+// ---- search page
+const ID_EN={gempa:"earthquake",banjir:"flood",longsor:"landslide",gunung:"volcano",kesehatan:"health",pendidikan:"education",hutan:"forest",ikan:"fish",pertanian:"agriculture",ekonomi:"economy",hukum:"law",lingkungan:"environment",sampah:"waste",tanah:"soil",laut:"marine",gizi:"nutrition",padi:"rice",kemiskinan:"poverty",pariwisata:"tourism",energi:"energy",iklim:"climate",penyakit:"disease",anak:"children",guru:"teacher",siswa:"students",sekolah:"school",kebakaran:"fire",gambut:"peat",kopi:"coffee",sawit:"oil palm"};
+const EXAMPLES=[['"landslide susceptibility"',"all","ex_phrase"],["tsunami aceh","all","ex_and"],["volcan","all","ex_prefix"],["hidayat","authors","ex_author"]];
+const MORE={aff:8,cat:8,dt:8,source:8,author:8,kw:8,ctry:8,pq:5,lq:5,oa:6,lang:6};
+const year1989="≤1989";
+function hintHtml(v){const w=words(v),act=(a,val,lab)=>`<button type="button" class="link" data-${a}="${esc(val)}">${esc(lab)}</button>`;
+ if(!v.trim())return esc(tx("h_empty"));
+ const id=w.find(x=>ID_EN[x]);
+ if(id)return esc(tx("h_english"))+" "+act("replace",v.replace(new RegExp(id,"i"),ID_EN[id]),tx("h_try").replace("{w}",ID_EN[id]));
+ if(v.includes(",")&&F.f!=="authors")return esc(tx("h_name"))+" "+act("field","authors",tx("h_inauthors"));
+ if(v.includes('"'))return esc(tx("h_quoted"));
+ if(w.length===1)return esc(tx("h_one"));
+ return esc(tx("h_many"))+" "+act("replace",'"'+v.trim()+'"',tx("h_exact").replace("{w}",v.trim()))}
+function suggestions(v){const s=norm(v.trim().replace(/"/g,""));if(s.length<2)return[];
+ const out=[];for(const[list,k]of[["inst","aff"],["src","source"],["kw","kw"],["ctry","ctry"]]){
+  const hit=[];for(const o of AGG[list]){const n=norm(o.k);if(!n.includes(s))continue;let t=0;for(const key in o.c)t+=o.c[key];hit.push([t,o.k,n.startsWith(s)?1:0])}
+  hit.sort((a,b)=>b[2]-a[2]||b[0]-a[0]);for(const h of hit.slice(0,3))out.push({k,name:h[1],n:h[0]})}
+ out.push({k:"authorfield",name:v.trim()});return out}
+let SUG=[],SUGI=-1;
+function drawSug(){const box=$("#sug");if(!box)return;box.hidden=!SUG.length;
+ box.innerHTML=SUG.length?`<div class="sughead">${esc(tx("sughead"))}</div>`+SUG.map((s,i)=>`<button type="button" role="option" class="sugrow${i===SUGI?" sel":""}" data-sug="${i}">`+
+  (s.k==="authorfield"?`<span class="sk">${esc(tx("sk_author"))}</span><span>${esc(tx("sug_author").replace("{q}",s.name))}</span>`:
+   `<span class="sk">${esc(tx("fname")[s.k])}</span><span>${esc(s.name)}</span>`)+`</button>`).join(""):""}
+function closeSug(){SUG=[];SUGI=-1;drawSug()}
+function submit(){F.q=$("#q").value;F.off=0;F.go=true;closeSug();searchPage()}
+async function pick(s){closeSug();
+ if(s.k==="authorfield"){F.f="authors";F.q=s.name;F.off=0;F.go=true;searchPage();return}
+ const fallback=()=>{F.q='"'+s.name+'"';F.f={aff:"inst",source:"source",kw:"kw",ctry:"ctry"}[s.k]};
+ if(!has(s.k))fallback();else{try{const c=await column(s.k),want=norm(s.name),i=c.names.findIndex(n=>norm(n)===want);
+   if(i<0)fallback();else{(SEL[s.k]||(SEL[s.k]=new Set())).add(i);OPEN[s.k]=true;F.q="";F.f="all"}}catch{fallback()}}
+ F.off=0;F.go=true;searchPage()}
+function searchPage(){
+ const sel=(id,pairs,cur,lab)=>`<select id="${id}" aria-label="${esc(lab)}" title="${esc(lab)}">${pairs.map(([v,l])=>`<option value="${esc(v)}"${cur===v?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
+ $("#main").innerHTML=`<div class="searchbox"><form id="sf" autocomplete="off">
+   ${sel("haz",tx("hazards"),F.haz,tx("t_haz"))}
+    ${sel("fsel",tx("fields"),F.f,tx("t_field"))}
+   <div class="inwrap"><input id="q" type="search" aria-label="${esc(tx("t_input"))}" placeholder="${esc(tx("ph"))}" value="${esc(F.q)}"><div id="sug" role="listbox" hidden></div></div>
+   <button class="go" title="${esc(tx("t_search"))}">${tx("searchbtn")}</button></form><div id="hint" aria-live="polite">${hintHtml(F.q)}</div></div>`+
+ (F.go?`<div class="layout"><aside id="filters" aria-label="${esc(tx("filters"))}"></aside><section>
+   <div class="toolbar"><div id="sum" aria-live="polite">${tx("searching")}</div>
+    <button type="button" id="fbtn" title="${esc(tx("t_filters"))}">${tx("filters")}</button>
+    ${sel("sort",[["",tx("cited1")],["year",tx("newest")]],F.sort,tx("t_sort"))}
+    <button type="button" id="csvb" title="${esc(tx("t_csv"))}" disabled>${tx("csv")}</button></div>
+   <div id="chips"></div><div id="hist"></div><div id="res"></div></section></div>`
+ :`<div class="start card"><h2>${tx("start_t")}</h2><div class="examples">${EXAMPLES.map(([q,f,k])=>`<button type="button" class="ex" data-ex="${esc(q)}" data-exf="${f}"><b>${esc(f==="authors"?tx("sk_author")+": "+q:q)}</b><span>${esc(tx(k))}</span></button>`).join("")}</div>
+   <p><button type="button" data-browse title="${esc(tx("t_browse"))}">${tx("browse")}</button> <span class="mut">${esc(tx("browse_note"))}</span></p></div>`);
+ $("#sf").onsubmit=e=>{e.preventDefault();submit()};
+ const q=$("#q");
+ q.oninput=()=>{$("#hint").innerHTML=hintHtml(q.value);SUG=suggestions(q.value);SUGI=-1;drawSug()};
+ q.onkeydown=e=>{if(!SUG.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();SUGI=(SUGI+(e.key==="ArrowDown"?1:-1)+SUG.length+(SUGI<0&&e.key==="ArrowUp"?1:0))%SUG.length;drawSug()}
+  else if(e.key==="Enter"&&SUGI>=0){e.preventDefault();pick(SUG[SUGI])}else if(e.key==="Escape"){e.preventDefault();closeSug()}};
+ $("#haz").onchange=e=>{F.haz=e.target.value;if(F.go){F.q=q.value;F.off=0;run(true)}};
+ $("#fsel").onchange=e=>{F.f=e.target.value;if(F.go){F.q=q.value;F.off=0;run(true)}else $("#hint").innerHTML=hintHtml(q.value)};
+ if(F.go){$("#sort").onchange=e=>{F.sort=e.target.value;F.off=0;run(false)};
+  $("#fbtn").onclick=()=>$("#filters").classList.add("open");
+  $("#csvb").onclick=e=>csv(Q,e.target);run(true)}}
+// one pass: filter, show the results, then load any filter list that is open but not yet downloaded
+async function run(fresh){const mine=++seq;if(!$("#res"))return;$("#sum").textContent=tx("searching");$("#csvb").disabled=true;
+ try{
+  if(fresh||!Q){const q=await find();if(mine!==seq)return;Q=q}
+  const ticked=FILEF.filter(k=>SEL[k]&&SEL[k].size&&!COLS[k]);
+  if(ticked.length){await Promise.all(ticked.map(column));if(mine!==seq)return}
+  apply(Q);drawFilters();await results(mine);if(mine!==seq)return;
+  const later=FILEF.filter(k=>OPEN[k]&&has(k)&&!COLS[k]);
+  if(later.length){await Promise.all(later.map(column));if(mine!==seq)return;const keep={ok:Q.ok,pos:Q.pos};apply(Q);if(Q.phrases.length)Object.assign(Q,keep);drawFilters()}
+ }catch(e){if(mine===seq&&$("#sum")){$("#sum").textContent=tx("failed")+e.message;$("#res").innerHTML=""}}}
+async function results(mine){const q=Q;await ensure(q,F.off+50);const rows=await records(q.ok.slice(F.off,F.off+50));
+ if(mine!==seq||!$("#res"))return;
+ $("#sum").innerHTML=q.phrases.length?`<b>${fmt(q.ids.length)}</b> ${tx("withwords")}<div class="mut">${tx("phrasenote")}</div>`:`<b>${fmt(q.ids.length)}</b> ${tx("records")}`;
+ $("#csvb").disabled=!rows.length;drawChips();drawYears();
+ $("#res").innerHTML=(rows.length?rows.map(rec).join(""):`<div class="empty"><b>${tx("none_t")}</b><p>${tx("none_p")}</p></div>`)+
+  (rows.length?`<div class="pager"><button type="button" data-page="-50"${F.off?"":" disabled"}>${tx("prev")}</button><span class="mut">${tx("pos").replace("{a}",fmt(F.off+1)).replace("{b}",fmt(F.off+rows.length))}</span><button type="button" data-page="50"${rows.length<50?" disabled":""}>${tx("next")}</button></div>`:"")}
+function drawChips(){const c=[],chip=(k,v,t)=>c.push(`<button type="button" class="chip" data-un="${k}" data-val="${v}" title="${esc(tx("t_remove"))}">${esc(t)} <span aria-hidden="true">×</span></button>`);
+ if(F.ent)chip("ent","",tx("lists")[F.elist]+": "+F.ename);
+ S.on.forEach((v,s)=>{if(!v)chip("group",s,tx("without")+" "+NAMES[s])});
+ if(F.y1||F.y2)chip("year","",tx("fname").year+": "+(F.y1||"…")+" – "+(F.y2||"…"));
+ for(const k of ORDER)if(SEL[k]&&(!FILEF.includes(k)||COLS[k]))for(const i of SEL[k])chip(k,i,tx("fname")[k]+": "+label(k,namesOf(k)[i]));
+ $("#chips").innerHTML=c.length?c.join("")+`<button type="button" class="link" data-clear>${tx("clear")}</button>`:""}
+// publications per year, as bars you can click
+function drawYears(){const m=new Map();let old=0;for(const[y,n]of Q.yr){if(!y)continue;if(y<1990)old+=n;else m.set(y,n)}
+ const last=Math.max(...YEARS),ys=[];for(let y=1990;y<=last;y++)ys.push(y);
+ const vals=[[year1989,old],...ys.map(y=>[String(y),m.get(y)||0])],max=Math.max(1,...vals.map(v=>v[1])),y1=+F.y1||0,y2=+F.y2||65535;
+ $("#hist").innerHTML=Q.ids.length?`<div class="years" role="group" aria-label="${esc(tx("t_hist"))}">${vals.map(([y,n])=>{const num=y===year1989?1989:+y,on=(F.y1||F.y2)&&num>=y1&&num<=y2;
+   return `<button type="button" class="yb${on?" on":""}" data-year="${y===year1989?"old":y}" title="${y}: ${fmt(n)}" aria-label="${y}: ${fmt(n)}"><i style="height:${n?Math.max(3,Math.round(n/max*100)):0}%"></i></button>`}).join("")}</div>
+  <div class="yaxis"><span>${year1989}</span><span>${tx("t_hist")}</span><span>${last}</span></div>`:""}
+function facetRows(k){const sel=SEL[k]||new Set(),c=Q.counts[k],names=namesOf(k),find=norm(FQ[k]||""),idx=[];
+ for(let i=0;i<names.length;i++){if(!c[i]&&!sel.has(i))continue;if(find&&!norm(label(k,names[i])).includes(find))continue;idx.push(i)}
+ if(k!=="pq"&&k!=="lq")idx.sort((x,y)=>(sel.has(y)-sel.has(x))||c[y]-c[x]);
+ if(!idx.length)return `<div class="mut">${tx("nofacet")}</div>`;
+ let max=1;for(const i of idx)if(c[i]>max)max=c[i];
+ const show=FN[k]||MORE[k],part=idx.slice(0,show);
+ return part.map(i=>`<label class="fr" title="${esc(names[i])}"><i style="width:${Math.round(100*c[i]/max)}%"></i><input type="checkbox" data-fk="${k}" data-v="${i}"${sel.has(i)?" checked":""}><span class="fn">${esc(label(k,names[i]))}</span><span class="fc">${fmt(c[i])}</span></label>`).join("")+
+  (idx.length>show?`<button type="button" class="link" data-morek="${k}">${tx("showmore")}</button>`:"")}
+function facetBody(k){
+ if(k==="group")return NAMES.map((n,s)=>`<label class="fr"><input type="checkbox" data-group="${s}"${S.on[s]?" checked":""}><span class="fn">${dot(s)}${esc(n)}</span><span class="fc">${fmt(Q.grp[s])}</span></label>`).join("");
+ if(k==="year"){const opt=(cur,first)=>`<option value="">${first}</option>`+YEARS.filter(y=>y>1989).map(y=>`<option${cur===String(y)?" selected":""}>${y}</option>`).join("");
+  const last=Math.max(...YEARS);
+  return `<div class="yr"><select data-yr="y1" aria-label="${esc(tx("yfrom"))}">${opt(F.y1,tx("yfrom"))}</select><select data-yr="y2" aria-label="${esc(tx("yto"))}">${opt(F.y2,tx("yto"))}</select></div>
+   <button type="button" class="link" data-last="${last-4}">${tx("last5")}</button>`}
+ if(!has(k))return"";
+ if(!Q.counts[k])return `<div class="mut">${tx("loadlist")}</div>`;
+ const n=namesOf(k).length;
+ return (n>12?`<input class="ffind" data-find="${k}" placeholder="${esc(tx("findin"))}" aria-label="${esc(tx("findin")+" "+tx("fname")[k])}" value="${esc(FQ[k]||"")}">`:"")+`<div data-rows="${k}">${facetRows(k)}</div>`}
+function drawFilters(){const box=$("#filters");if(!box)return;const top=box.scrollTop;
+ box.innerHTML=`<div class="fhead"><b>${tx("filters")}</b><button type="button" class="go" data-closef>${tx("showres").replace("{n}",fmt(Q.ids.length))}</button></div><div class="mut fnote">${tx("fnote")}</div>`+
+  ORDER.filter(has).map(k=>`<div class="fg"><button type="button" class="fh" data-open="${k}" aria-expanded="${!!OPEN[k]}"><span>${tx("fname")[k]}${SEL[k]&&SEL[k].size?` (${SEL[k].size})`:""}</span><span aria-hidden="true">${OPEN[k]?"−":"+"}</span></button>${OPEN[k]?`<div class="fb">${facetBody(k)}</div>`:""}</div>`).join("");
+ box.scrollTop=top}
+async function csv(q,btn){btn.disabled=true;btn.textContent=tx("preparing");
+ try{await ensure(q,1000);const rs=await records(q.ok.slice(0,1000));
+  const cell=v=>{let s=String(v??"");if(/^[=+@-]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const head=["eid","scopus_link","group","year","title","authors","n_authors","source","issn","doc_type","cited_by","doi","oa_bits","author_keywords","institutions","countries","sjr_quartile_pub_year","sjr_quartile_latest","sjr_latest_value","sjr_status"];
+  const lines=[head,...rs.map(r=>[r.eid,"https://www.scopus.com/record/display.uri?eid=2-s2.0-"+r.eid+"&origin=resultslist",NAMES[r.scope],r.year,r.title,r.authors,r.n_auth,r.source,r.issn,r.dtype,r.cited,r.doi,r.oa,r.kw,r.inst,r.ctry,r.pubq,r.lastq,r.lastv,r.st])];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lines.map(l=>l.map(cell).join(",")).join("\r\n")],{type:"text/csv"}));a.download="catalog_results.csv";a.click()}
+ catch(e){alert(tx("dlfail")+e.message)}
+ btn.disabled=false;btn.textContent=tx("csv")}
+// marks the searched words in a title or abstract
+function mark(s){const t=Q&&Q.terms;if(!t||!t.length)return esc(s);
+ return String(s).split(/([\p{L}\p{M}\p{N}]+)/u).map((p,i)=>{if(!(i%2))return esc(p);const n=norm(p);return t.some(([w,pre])=>pre?n.startsWith(w):n===w)?"<mark>"+esc(p)+"</mark>":esc(p)}).join("")}
+function authorsHtml(r){const n=r.n_auth||0,cnt=n>5?` (${tx("authorsn").replace("{n}",fmt(n))})`:"";
+ if(n<=100)return mark(r.authors)+cnt;       // long lists (large collaborations) are folded: the first ten show, the whole list opens on click
+ return `<details class="aulist"><summary>${esc(r.authors.split("; ").slice(0,10).join("; "))} …${cnt}. ${tx("showall")}</summary>${esc(r.authors)}</details>`}
+function rec(r){const q=(v,l)=>v?`<span class="tag" style="border-color:${QC[+v[1]]||"var(--line)"}" title="${esc(tx("t_q"))}">${esc(v)} ${l}</span>`:"";
+ const id=WOS[jn(r.source)],why=tx("why")[r.st],scopus="https://www.scopus.com/record/display.uri?eid=2-s2.0-"+encodeURIComponent(r.eid)+"&origin=resultslist";
+ return `<article class="rec" style="--g:${COL[r.scope]}"><h3><a target="_blank" rel="noopener noreferrer" title="${esc(tx("t_scopus"))}" href="${scopus}">${mark(r.title)}</a></h3>
+  <div class="au">${authorsHtml(r)}</div>
+  <div class="src"><em>${esc(r.source)}</em>, ${r.year}. ${esc(r.dtype)}. ${tx("cited")} ${fmt(r.cited)}</div>
+  <div>${q(r.pubq,tx("atpub"))}${q(r.lastq,tx("latest"))}${!r.pubq&&why?`<span class="tag">${tx("noqwhy")}${why}</span>`:""}${r.oa?`<span class="tag">${tx("opena")}</span>`:""}</div>
+  <div class="acts"><button type="button" class="absb" data-abs="${r.i}" aria-expanded="false" title="${esc(tx("t_abs"))}">${tx("showabs")}</button>
+   ${r.doi?`<a class="btn" target="_blank" rel="noopener noreferrer" title="${esc(tx("t_doi"))}" href="https://doi.org/${encodeURI(r.doi)}">${tx("fulltext")}</a>`:""}
+   <details${id?` data-wos="${id}"`:""}><summary title="${esc(tx("t_more"))}">${tx("details")}</summary><div class="more">${dot(r.scope)}${esc(NAMES[r.scope])}<br><b>${tx("keywords")}:</b> ${mark(r.kw)||"-"}<br><b>${tx("institutions")}:</b> ${mark(r.inst)||"-"}<br><b>${tx("countries")}:</b> ${esc(r.ctry)||"-"}<br><b>ISSN:</b> ${esc(r.issn)||"-"}</div></details></div>
+  <div class="abs" hidden></div></article>`}
+async function toggleAbs(btn){const el=btn.closest(".rec").querySelector(".abs");
+ if(!el.hidden){el.hidden=true;btn.textContent=tx("showabs");btn.setAttribute("aria-expanded","false");return}
+ btn.disabled=true;btn.textContent=tx("loading");const[t]=await abstracts([+btn.dataset.abs]);btn.disabled=false;
+ el.innerHTML=t?mark(t):esc(tx(t===""?"noabs":"absfail"));el.hidden=false;btn.textContent=tx("hideabs");btn.setAttribute("aria-expanded","true")}
+// the WoS badge is loaded from wos-journal.info only when a record's details are opened
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.open||!d.dataset.wos||d.querySelector("img"))return;const i=d.dataset.wos;
+ d.insertAdjacentHTML("beforeend",`<a target="_blank" rel="noopener noreferrer" href="https://wos-journal.info/journalid/${i}"><img width="320" height="120" referrerpolicy="no-referrer" src="https://wos-journal.info/journalide/${i}" alt="WOS-Journal.info badge"></a>`)},true);
+function draw(){NAMES=tx("groups");
+ $("#built").textContent=tx("built").replace("{d}",AGG.built);
+ $("#lens").hidden=S.tab==="search"||S.tab==="guide";
+ $("#lens").innerHTML=NAMES.map((n,s)=>`<button data-lens="${s}" class="${S.on[s]?"on":""}" aria-pressed="${S.on[s]}" title="${esc(tx("t_lens"))}">${dot(s)}${esc(n)}</button>`).join("");
+ $("#tabs").innerHTML=Object.entries(tx("tabs")).map(([k,v])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}" title="${esc(tx("tabtips")[k])}">${v}</button>`).join("");
+ ({overview,compare,explore,search:searchPage,guide:guidePage})[S.tab]()}
+function searchClick(e){const t=s=>e.target.closest(s);let b;
+ if(!t(".inwrap"))closeSug();
+ if(b=t("[data-sug]"))pick(SUG[+b.dataset.sug]);
+ else if(b=t("[data-replace]")){$("#q").value=b.dataset.replace;submit()}
+ else if(b=t("[data-field]")){F.f=b.dataset.field;submit();}
+ else if(b=t("[data-ex]")){resetFilters();F.f=b.dataset.exf;F.q=b.dataset.ex;F.off=0;F.go=true;searchPage()}
+ else if(t("[data-browse]")){resetFilters();F.f="all";F.q="";F.off=0;F.go=true;searchPage()}
+ else if(b=t("[data-abs]"))toggleAbs(b);
+ else if(b=t("[data-open]")){const k=b.dataset.open;OPEN[k]=!OPEN[k];
+   if(OPEN[k]&&k!=="group"&&k!=="year"){if(FILEF.includes(k)&&!COLS[k]){drawFilters();column(k).then(()=>run(false)).catch(err=>{OPEN[k]=false;drawFilters();alert(tx("failed")+err.message)})}else run(false)}else drawFilters()}
+ else if(b=t("[data-morek]")){const k=b.dataset.morek;FN[k]=(FN[k]||MORE[k])+25;$(`[data-rows="${k}"]`).innerHTML=facetRows(k)}
+ else if(t("[data-closef]")){$("#filters").classList.remove("open");scrollTo(0,0)}
+ else if(b=t("[data-last]")){F.y1=b.dataset.last;F.y2="";F.off=0;run(false)}
+ else if(b=t("[data-year]")){const y=b.dataset.year,a=y==="old"?"":y,z=y==="old"?"1989":y;if(F.y1===a&&F.y2===z)F.y1=F.y2="";else{F.y1=a;F.y2=z}F.off=0;run(false)}
+ else if(b=t("[data-un]")){const k=b.dataset.un,v=+b.dataset.val;F.off=0;
+   if(k==="ent"){F.ent="";run(true);return}if(k==="group")S.on[v]=true;else if(k==="year")F.y1=F.y2="";else SEL[k].delete(v);run(false)}
+ else if(t("[data-clear]")){const again=!!F.ent;resetFilters();F.off=0;run(again)}
+ else if(b=t("[data-page]")){F.off=Math.max(0,F.off+ +b.dataset.page);run(false);$(".toolbar").scrollIntoView()}}
+document.addEventListener("click",e=>{if(S.tab==="search")searchClick(e);
+ const l=e.target.closest("[data-lens]"),t=e.target.closest("[data-tab]"),r=e.target.closest("tr[data-k]");
+ if(l){const s=+l.dataset.lens;if(S.on[s]&&on().length===1)return;S.on[s]=!S.on[s];F.off=0;draw()}
+ else if(t){S.tab=t.dataset.tab;draw()}
+ else if(r){const k=r.dataset.k,groups=S.on.slice();resetFilters();
+  Object.assign(F,{q:"",f:"all",off:0,sort:"",go:true,y1:S.y1>1989?String(S.y1):"",y2:S.y2<YEARS[YEARS.length-1]?String(S.y2):"",ent:ENT[S.list]+norm(k),elist:S.list,ename:k});
+  S.on=r.dataset.sc!==undefined?groups.map((_,s)=>s===+r.dataset.sc):groups;
+  S.tab="search";draw();scrollTo(0,0)}});
+document.addEventListener("change",e=>{const d=e.target.dataset;
+ if(d.s){S[d.s]=d.s==="list"?e.target.value:+e.target.value;if(S.y1>S.y2){if(d.s==="y1")S.y2=S.y1;else S.y1=S.y2}draw()}
+ else if(d.fk){const k=d.fk,v=+d.v,s=SEL[k]||(SEL[k]=new Set());e.target.checked?s.add(v):s.delete(v);F.off=0;run(false)}
+ else if(d.group!==undefined){const s=+d.group;if(!e.target.checked&&on().length===1){e.target.checked=true;return}S.on[s]=e.target.checked;F.off=0;run(false)}
+ else if(d.yr){F[d.yr]=e.target.value;if(F.y1&&F.y2&&+F.y1>+F.y2){if(d.yr==="y1")F.y2=F.y1;else F.y1=F.y2}F.off=0;run(false)}});
+document.addEventListener("input",e=>{const k=e.target.dataset.find;if(!k)return;FQ[k]=e.target.value;FN[k]=0;$(`[data-rows="${k}"]`).innerHTML=facetRows(k)});
+window.redraw=draw;
+draw();
+
+</script>
+<script>
+"use strict";
+const T={
+en:{title:"Indonesia in Scopus: Geohazard Case",intro:"Scopus-indexed research on geological disasters related to Indonesia: earthquake, tsunami, volcano, landslide, liquefaction and land subsidence. For researchers, lecturers and students. Internal use only.",
+have:"I have a password",pw:"Password",open:"Open",opening:"Opening…",wrong:"Wrong password.",cannot:"Could not open: ",
+need:"No password yet?",needText:"There is no automatic sign-up. Send an email with your name, institution, role and what you need it for. If approved, the password is sent to you by reply.",
+req:"Request access by email",copy:"Copy email address",copied:"Copied",sugtitle:"Suggestions or problems?",suggest:"Send a suggestion",guide:"How to use it",
+reqSubject:"Access request - Indonesia in Scopus: Geohazard Case",reqBody:"Name:\nInstitution:\nRole (researcher / lecturer / student / other):\nWhat I need it for:\n",
+sugSubject:"Suggestion - Indonesia in Scopus: Geohazard Case",sugBody:"My suggestion or the problem I found:\n\n",
+groups:["Indonesian-affiliated","Foreign-affiliated, Indonesia as topic","Indonesia in full text only"],
+tabs:{overview:"Overview",compare:"Compare",explore:"Explore",search:"Search",guide:"Guide"},
+lists:{src:"Journals and sources",kw:"Author keywords",inst:"Institutions",ctry:"Countries"},
+built:"Data built {d}. Latest quartiles are from SCImago (SJR).",citations:"citations",oa:"open access",intl:"with a non-Indonesian country",
+c1:"Records by year",c2:"Open access share",c3:"Share listing a non-Indonesian country",c4:"Q1 share (quartile in publication year)",
+qtitle:"SJR quartile in publication year",qnote:"Grey = no quartile. Hover or tap a segment for counts.",noq:"No quartile",doctypes:"Document types",sjrstatus:"SJR match status",
+st:{m:"Matched to SJR",nq:"In SJR, no quartile",nr:"Not ranked that year",nf:"No ISSN, title not in SJR",ni:"ISSN not in SJR",bf:"Before first SJR edition",no:"No ISSN or title"},
+incomplete:"2026 is incomplete: it holds what was exported up to {d}. Groups can be switched on and off above.",from:"from",to:"to",records:"records",
+drawn:"Each list is drawn from the 400 most frequent entries per group. Click a row to see its records.",name:"Name",latestsjr:"Latest SJR",trend:"Trend",filter:"Filter this list",
+ph:'Words or "exact phrase"',searchbtn:"Search",fields:[["all","All fields"],["title","Title"],["authors","Authors"],["kw","Keywords"],["tk","Title + keywords"],["abs","Abstract"],["source","Journal"],["inst","Institution"],["ctry","Country"]],
+yfrom:"From any year",yto:"To any year",pq:"Quartile at publication",lq:"Latest quartile",anytype:"Any document type",
+access:[["","Any access"],["any","Open access"],["gold","Gold"],["hybrid","Hybrid gold"],["green","Green"],["bronze","Bronze"],["closed","Not open access"]],
+cited1:"Most cited",newest:"Newest",remove:"Remove",searching:"Searching… (the first search downloads part of the index)",failed:"Search failed: ",
+needword:"Use at least one word of two or more letters that is not a common word such as “of” or “the”",matches:"matches",
+phrase:"{n} records contain all the words; only those with the exact phrase are listed",csv:"Download CSV (up to 1,000)",preparing:"Preparing…",dlfail:"Download failed: ",
+prev:"Previous",next:"Next",pos:"from {n}",authorsn:"{n} authors",showall:"show all authors",cited:"cited",atpub:"At publication",latest:"Latest",noqwhy:"No quartile: ",opena:"Open access",details:"Details",fullabs:"full abstract on Scopus",absnote:"Exact phrases are checked in the title, authors, keywords, journal, institution, country and the whole abstract.",
+group:"Group",keywords:"Keywords",institutions:"Institutions",countries:"Countries",
+why:{nq:"in SJR, but no quartile",nr:"not ranked that year",nf:"no ISSN and title not found in SJR",ni:"ISSN not in SJR",bf:"published before the first SJR edition",no:"no ISSN or title"}},
+id:{title:"Indonesia di Scopus: Kasus Bencana Geologi",intro:"Publikasi terindeks Scopus tentang bencana geologi terkait Indonesia: gempa bumi, tsunami, gunung api, longsor, likuefaksi, dan penurunan tanah. Untuk peneliti, dosen, dan mahasiswa. Hanya untuk pemakaian internal.",
+have:"Saya sudah punya kata sandi",pw:"Kata sandi",open:"Buka",opening:"Membuka…",wrong:"Kata sandi salah.",cannot:"Tidak dapat dibuka: ",
+need:"Belum punya kata sandi?",needText:"Tidak ada pendaftaran otomatis. Kirim email berisi nama, institusi, peran, dan keperluan Anda. Jika disetujui, kata sandi dikirim lewat balasan email.",
+req:"Minta akses lewat email",copy:"Salin alamat email",copied:"Tersalin",sugtitle:"Ada saran atau kendala?",suggest:"Kirim saran",guide:"Cara memakai",
+reqSubject:"Permintaan akses - Indonesia di Scopus: Kasus Bencana Geologi",reqBody:"Nama:\nInstitusi:\nPeran (peneliti / dosen / mahasiswa / lainnya):\nKeperluan:\n",
+sugSubject:"Saran - Indonesia di Scopus: Kasus Bencana Geologi",sugBody:"Saran saya atau kendala yang saya temukan:\n\n",
+groups:["Berafiliasi Indonesia","Afiliasi asing, bertopik Indonesia","Indonesia hanya di teks lengkap"],
+tabs:{overview:"Ringkasan",compare:"Bandingkan",explore:"Jelajahi",search:"Cari",guide:"Panduan"},
+lists:{src:"Jurnal dan sumber",kw:"Kata kunci penulis",inst:"Institusi",ctry:"Negara"},
+built:"Data disusun {d}. Kuartil terbaru berasal dari SCImago (SJR).",citations:"sitasi",oa:"akses terbuka",intl:"melibatkan negara selain Indonesia",
+c1:"Jumlah publikasi per tahun",c2:"Porsi akses terbuka",c3:"Porsi yang mencantumkan negara selain Indonesia",c4:"Porsi Q1 (kuartil pada tahun terbit)",
+qtitle:"Kuartil SJR pada tahun terbit",qnote:"Abu-abu = tanpa kuartil. Arahkan atau ketuk bagian batang untuk melihat jumlahnya.",noq:"Tanpa kuartil",doctypes:"Jenis dokumen",sjrstatus:"Status pencocokan SJR",
+st:{m:"Cocok dengan SJR",nq:"Ada di SJR, tanpa kuartil",nr:"Tidak diperingkat pada tahun itu",nf:"Tanpa ISSN, judul tidak ada di SJR",ni:"ISSN tidak ada di SJR",bf:"Sebelum edisi pertama SJR",no:"Tanpa ISSN atau judul"},
+incomplete:"Data 2026 belum lengkap: hanya yang diekspor sampai {d}. Kelompok dapat dinyalakan dan dimatikan di atas.",from:"dari",to:"sampai",records:"publikasi",
+drawn:"Tiap daftar diambil dari 400 entri terbanyak per kelompok. Klik baris untuk melihat publikasinya.",name:"Nama",latestsjr:"SJR terbaru",trend:"Tren",filter:"Saring daftar ini",
+ph:'Kata atau "frasa persis"',searchbtn:"Cari",fields:[["all","Semua bidang"],["title","Judul"],["authors","Penulis"],["kw","Kata kunci"],["tk","Judul + kata kunci"],["abs","Abstrak"],["source","Jurnal"],["inst","Institusi"],["ctry","Negara"]],
+yfrom:"Dari tahun",yto:"Sampai tahun",pq:"Kuartil saat terbit",lq:"Kuartil terbaru",anytype:"Semua jenis dokumen",
+access:[["","Semua akses"],["any","Akses terbuka"],["gold","Gold"],["hybrid","Hybrid gold"],["green","Green"],["bronze","Bronze"],["closed","Bukan akses terbuka"]],
+cited1:"Paling banyak disitasi",newest:"Terbaru",remove:"Hapus",searching:"Mencari… (pencarian pertama mengunduh sebagian indeks)",failed:"Pencarian gagal: ",
+needword:"Gunakan minimal satu kata dengan dua huruf atau lebih yang bukan kata umum seperti “of” atau “the”",matches:"hasil",
+phrase:"{n} publikasi memuat semua kata; yang ditampilkan hanya yang memuat frasa persisnya",csv:"Unduh CSV (maks. 1.000)",preparing:"Menyiapkan…",dlfail:"Unduhan gagal: ",
+prev:"Sebelumnya",next:"Berikutnya",pos:"mulai dari {n}",authorsn:"{n} penulis",showall:"tampilkan semua penulis",cited:"disitasi",atpub:"Saat terbit",latest:"Terbaru",noqwhy:"Tanpa kuartil: ",opena:"Akses terbuka",details:"Rincian",fullabs:"abstrak lengkap di Scopus",absnote:"Frasa persis dicek pada judul, penulis, kata kunci, jurnal, institusi, negara, dan seluruh abstrak.",
+group:"Kelompok",keywords:"Kata kunci",institutions:"Institusi",countries:"Negara",
+why:{nq:"ada di SJR, tetapi tanpa kuartil",nr:"tidak diperingkat pada tahun itu",nf:"tanpa ISSN dan judul tidak ditemukan di SJR",ni:"ISSN tidak ada di SJR",bf:"terbit sebelum edisi pertama SJR",no:"tanpa ISSN atau judul"}}};
+
+// ---- texts for the search page with filters (these override the older entries with the same name)
+Object.assign(T.en,{tabs:{search:"Search",guide:"How to use"},
+tabtips:{search:"Find publications and filter them",overview:"Numbers and trends of the whole catalog",compare:"Top journals, keywords or institutions, group by group",explore:"One ranked list with trends",guide:"Four steps and search tips"},
+ph:"Type a place or topic, e.g. Palu",t_haz:"Type of geological hazard",hazards:[["all","All geohazards"],["eq","Earthquake"],["ts","Tsunami"],["vo","Volcano"],["ls","Landslide"],["lq","Liquefaction"],["su","Land subsidence"]],records:"publications",
+fname:{group:"Collection",year:"Year",aff:"Affiliation",cat:"Subject category",dt:"Document type",source:"Journal or source",author:"Author",kw:"Keyword",ctry:"Country",pq:"Quartile when published",lq:"Latest quartile",oa:"Open access",lang:"Language"},
+h_empty:"Two or three specific English words work best. Put quotes around an exact phrase.",h_one:"Add a second word to narrow, or search and then tick filters.",h_many:"All these words must appear.",h_exact:"Only as the exact phrase \"{w}\"",h_quoted:"Exact phrase: the words must appear together, in this order.",h_english:"Most records are in English.",h_try:"Search \"{w}\" instead",h_name:"This looks like a name.",h_inauthors:"Search in Authors only",
+sughead:"Or pick directly",sk_author:"Authors",sug_author:"Find publications by \"{q}\"",
+filters:"Filters",showres:"Show {n} results",fnote:"Tick to keep only those. Ticks in one list add up; different lists narrow together.",findin:"Find in this list",showmore:"Show more",nofacet:"Nothing to tick here.",loadlist:"Loading this list (once per visit)…",last5:"Last 5 years",without:"Without",clear:"Clear all filters",
+withwords:"publications contain all the words",phrasenote:"Only those with the exact phrase are listed. Filter counts are by words.",none_t:"No publications match.",none_p:"Try fewer words, English spelling, or remove a filter above.",
+showabs:"Show abstract",hideabs:"Hide abstract",loading:"Loading…",noabs:"Scopus has no abstract for this record.",absfail:"The abstract could not be loaded. Press the button again.",fulltext:"Full text (DOI)",details:"Affiliations and keywords",
+atpub:"when published",latest:"latest",csv:"Download list",pos:"{a} to {b}",
+start_t:"What do you want to find? Try one of these.",ex_phrase:"Quotes: the exact phrase",ex_and:"Two words: both must appear",ex_prefix:"Word start: finds volcano and volcanic",ex_author:"Search by surname",browse:"Browse all geohazard publications",browse_note:"Then narrow with the filters.",
+t_field:"Where to look",t_input:"Search words",t_search:"Search (Enter)",t_filters:"Narrow the results",t_sort:"Order of the results",t_csv:"Save up to 1,000 results as a CSV file for Excel",t_browse:"List all publications, most cited first",t_remove:"Remove this filter",t_hist:"Click a year to filter",t_q:"SCImago (SJR) journal quartile. Q1 is the top quarter.",t_scopus:"Open the record in Scopus (needs Scopus access)",t_abs:"Load and read the whole abstract",t_doi:"Open the publisher page",t_more:"Institutions, countries, keywords and ISSN",t_lens:"Include or leave out this collection"});
+Object.assign(T.id,{tabs:{search:"Cari",guide:"Cara pakai"},
+tabtips:{search:"Cari publikasi lalu saring",overview:"Angka dan tren seluruh katalog",compare:"Jurnal, kata kunci, atau institusi teratas per kelompok",explore:"Satu daftar peringkat beserta trennya",guide:"Empat langkah dan tips mencari"},
+ph:"Ketik lokasi atau topik, mis. Palu",t_haz:"Jenis bahaya geologi",hazards:[["all","Semua bahaya geologi"],["eq","Gempa bumi"],["ts","Tsunami"],["vo","Gunung api"],["ls","Longsor"],["lq","Likuefaksi"],["su","Penurunan tanah"]],records:"publikasi",
+fname:{group:"Koleksi",year:"Tahun",aff:"Afiliasi",cat:"Kategori bidang",dt:"Jenis dokumen",source:"Jurnal atau sumber",author:"Penulis",kw:"Kata kunci",ctry:"Negara",pq:"Kuartil saat terbit",lq:"Kuartil terbaru",oa:"Akses terbuka",lang:"Bahasa"},
+h_empty:"Dua atau tiga kata bahasa Inggris yang spesifik paling efektif. Beri tanda kutip untuk frasa persis.",h_one:"Tambah satu kata lagi, atau cari lalu centang filter.",h_many:"Semua kata ini harus ada.",h_exact:"Hanya frasa persis \"{w}\"",h_quoted:"Frasa persis: kata-katanya harus berurutan.",h_english:"Sebagian besar data berbahasa Inggris.",h_try:"Cari \"{w}\" saja",h_name:"Ini tampak seperti nama.",h_inauthors:"Cari di Penulis saja",
+sughead:"Atau pilih langsung",sk_author:"Penulis",sug_author:"Cari publikasi oleh \"{q}\"",
+filters:"Filter",showres:"Tampilkan {n} hasil",fnote:"Centang untuk menyisakan itu saja. Centang dalam satu daftar saling menambah; antar daftar saling mempersempit.",findin:"Cari di daftar ini",showmore:"Tampilkan lagi",nofacet:"Tidak ada pilihan.",loadlist:"Memuat daftar ini (sekali per kunjungan)…",last5:"5 tahun terakhir",without:"Tanpa",clear:"Hapus semua filter",
+withwords:"publikasi memuat semua kata",phrasenote:"Yang ditampilkan hanya yang memuat frasa persisnya. Angka filter dihitung per kata.",none_t:"Tidak ada publikasi yang cocok.",none_p:"Coba kurangi kata, pakai ejaan Inggris, atau hapus filter di atas.",
+showabs:"Lihat abstrak",hideabs:"Tutup abstrak",loading:"Memuat…",noabs:"Scopus tidak punya abstrak untuk publikasi ini.",absfail:"Abstrak gagal dimuat. Tekan tombolnya lagi.",fulltext:"Teks lengkap (DOI)",details:"Afiliasi dan kata kunci",
+atpub:"saat terbit",latest:"terbaru",csv:"Unduh daftar",pos:"{a} sampai {b}",
+start_t:"Mau mencari apa? Coba salah satu.",ex_phrase:"Tanda kutip: frasa persis",ex_and:"Dua kata: keduanya harus ada",ex_prefix:"Awal kata: menemukan volcano dan volcanic",ex_author:"Cari dengan nama belakang",browse:"Lihat semua publikasi bencana geologi",browse_note:"Lalu persempit dengan filter.",
+t_field:"Cari di bagian mana",t_input:"Kata pencarian",t_search:"Cari (Enter)",t_filters:"Persempit hasil",t_sort:"Urutan hasil",t_csv:"Simpan maksimal 1.000 hasil sebagai CSV untuk Excel",t_browse:"Tampilkan semua publikasi, sitasi terbanyak dulu",t_remove:"Hapus filter ini",t_hist:"Klik tahun untuk menyaring",t_q:"Kuartil jurnal menurut SCImago (SJR). Q1 adalah seperempat teratas.",t_scopus:"Buka di Scopus (perlu akses Scopus)",t_abs:"Muat dan baca abstrak lengkap",t_doi:"Buka halaman penerbit",t_more:"Institusi, negara, kata kunci, dan ISSN",t_lens:"Sertakan atau keluarkan koleksi ini"});
+const GUIDE={
+en:`<h3>How to find a geological hazard</h3><p>Choose the hazard in the first menu, type a place or a method, then press Search. Leave the box empty to list everything on that hazard.</p><table class="tips"><tr><th>Hazard</th><th>Try typing</th></tr><tr><td>Earthquake</td><td><code>lombok</code> or <code>megathrust java</code></td></tr><tr><td>Tsunami</td><td><code>aceh</code> or <code>tsunami early warning</code></td></tr><tr><td>Volcano</td><td><code>merapi</code> or <code>lahar</code></td></tr><tr><td>Landslide</td><td><code>"landslide susceptibility"</code> or <code>rainfall slope</code></td></tr><tr><td>Liquefaction</td><td><code>palu</code> or <code>potential sand</code></td></tr><tr><td>Land subsidence</td><td><code>jakarta</code> or <code>semarang insar</code></td></tr></table><p class="mut">A publication is included when its title or author keywords name one of these hazards. Floods and weather disasters are not included. Some relevant studies may be missed, and a few unrelated ones may appear.</p>
+<ol class="steps">
+<li><b>Type</b><span>A topic in English, then press Search. The line under the box suggests how to sharpen it.</span></li>
+<li><b>Tick</b><span>Year, affiliation, subject, journal and more. Each number shows how many publications have it.</span></li>
+<li><b>Read</b><span>Press <i>Show abstract</i>. <i>Full text (DOI)</i> opens the publisher.</span></li>
+<li><b>Save</b><span><i>Download list</i> saves up to 1,000 results for Excel.</span></li></ol>
+<table class="tips"><tr><th>Type this</th><th>You get</th></tr>
+<tr><td><code>earthquake lombok</code></td><td>both words, anywhere</td></tr>
+<tr><td><code>"slope stability"</code></td><td>that exact phrase</td></tr>
+<tr><td><code>volcan</code></td><td>volcano, volcanic and other endings</td></tr>
+<tr><td><code>hidayat</code> with <i>Authors</i> selected</td><td>authors with that name</td></tr></table>
+<details><summary>About the data</summary><ul>
+<li><b>Indonesian-affiliated</b>: at least one author is at an institution in Indonesia. <b>Foreign-affiliated, Indonesia as topic</b>: Indonesia is in the title, abstract or keywords. <b>Indonesia in full text only</b>: mentioned only elsewhere, often not really about Indonesia.</li>
+<li>Exported from Scopus in December 2026. The year 2026 is incomplete and citations are as of the export.</li>
+<li>Quartiles and subject categories come from SCImago (SJR), not Web of Science.</li>
+<li>Names are as Scopus writes them, so one institution may appear under several spellings.</li>
+<li>Internal use only: do not pass on the password or the downloaded records.</li></ul></details>`,
+id:`<h3>Cara mencari bahaya geologi</h3><p>Pilih jenis bahaya di menu pertama, ketik lokasi atau metode, lalu tekan Cari. Kosongkan kotak untuk menampilkan semua publikasi jenis itu.</p><table class="tips"><tr><th>Jenis bahaya</th><th>Coba ketik</th></tr><tr><td>Gempa bumi</td><td><code>lombok</code> atau <code>megathrust java</code></td></tr><tr><td>Tsunami</td><td><code>aceh</code> atau <code>tsunami early warning</code></td></tr><tr><td>Gunung api</td><td><code>merapi</code> atau <code>lahar</code></td></tr><tr><td>Longsor</td><td><code>"landslide susceptibility"</code> atau <code>rainfall slope</code></td></tr><tr><td>Likuefaksi</td><td><code>palu</code> atau <code>potential sand</code></td></tr><tr><td>Penurunan tanah</td><td><code>jakarta</code> atau <code>semarang insar</code></td></tr></table><p class="mut">Publikasi disertakan bila judul atau kata kunci penulisnya menyebut salah satu bahaya ini. Banjir dan bencana cuaca tidak disertakan. Sebagian studi terkait bisa terlewat, dan beberapa yang tidak terkait bisa ikut muncul.</p>
+<ol class="steps">
+<li><b>Ketik</b><span>Topik dalam bahasa Inggris, lalu tekan Cari. Baris di bawah kotak memberi saran cara mempertajamnya.</span></li>
+<li><b>Centang</b><span>Tahun, afiliasi, bidang, jurnal, dan lainnya. Angkanya menunjukkan jumlah publikasi yang memilikinya.</span></li>
+<li><b>Baca</b><span>Tekan <i>Lihat abstrak</i>. <i>Teks lengkap (DOI)</i> membuka halaman penerbit.</span></li>
+<li><b>Simpan</b><span><i>Unduh daftar</i> menyimpan maksimal 1.000 hasil untuk Excel.</span></li></ol>
+<table class="tips"><tr><th>Ketik ini</th><th>Hasilnya</th></tr>
+<tr><td><code>earthquake lombok</code></td><td>kedua kata, di mana saja</td></tr>
+<tr><td><code>"slope stability"</code></td><td>frasa persis itu</td></tr>
+<tr><td><code>volcan</code></td><td>volcano, volcanic, dan akhiran lain</td></tr>
+<tr><td><code>hidayat</code> dengan pilihan <i>Penulis</i></td><td>penulis bernama itu</td></tr></table>
+<details><summary>Tentang data</summary><ul>
+<li><b>Berafiliasi Indonesia</b>: minimal satu penulis berasal dari institusi di Indonesia. <b>Afiliasi asing, bertopik Indonesia</b>: Indonesia disebut di judul, abstrak, atau kata kunci. <b>Indonesia hanya di teks lengkap</b>: hanya disebut di bagian lain, sering kali sebenarnya bukan tentang Indonesia.</li>
+<li>Diekspor dari Scopus pada Desember 2026. Tahun 2026 belum lengkap dan sitasi adalah angka saat diekspor.</li>
+<li>Kuartil dan kategori bidang berasal dari SCImago (SJR), bukan Web of Science.</li>
+<li>Nama ditulis seperti di Scopus, sehingga satu institusi bisa muncul dengan beberapa ejaan.</li>
+<li>Hanya untuk pemakaian internal: jangan sebarkan kata sandi maupun data yang diunduh.</li></ul></details>`};
+
+const CONTACT="hanif.geotek@gmail.com";
+let LANG=(navigator.language||"").toLowerCase().startsWith("id")?"id":"en";
+try{const v=localStorage.getItem("lang");if(v==="en"||v==="id")LANG=v}catch{}
+const tx=k=>T[LANG][k];
+function applyLang(){document.documentElement.lang=LANG;document.title=tx("title");
+ for(const e of document.querySelectorAll("[data-t]"))e.textContent=tx(e.dataset.t);
+ for(const e of document.querySelectorAll("[data-ph]"))e.placeholder=tx(e.dataset.ph);
+ for(const e of document.querySelectorAll("[data-contact]"))e.textContent=CONTACT;
+ for(const e of document.querySelectorAll("[data-guide]"))e.innerHTML=GUIDE[LANG];
+ for(const e of document.querySelectorAll("[data-mail]")){const k=e.dataset.mail;e.href="mailto:"+CONTACT+"?subject="+encodeURIComponent(tx(k+"Subject"))+"&body="+encodeURIComponent(tx(k+"Body").replace(/\n/g,"\r\n"))}
+ for(const e of document.querySelectorAll("[data-lang]"))e.className=e.dataset.lang===LANG?"on":""}
+document.addEventListener("click",e=>{const l=e.target.closest("[data-lang]"),c=e.target.closest("[data-copy]");
+ if(l){LANG=l.dataset.lang;try{localStorage.setItem("lang",LANG)}catch{}applyLang();if(window.redraw)window.redraw()}
+ else if(c){navigator.clipboard.writeText(CONTACT).then(()=>{c.textContent=tx("copied")}).catch(()=>{})}});
+applyLang();
+let KEY,META;
+const utf8=new TextEncoder(),text=new TextDecoder();
+async function dec(name){
+ const r=await fetch((META.absbase&&/^a\d+$/.test(name)?META.absbase:"")+"d/"+name+"?v="+META.build);if(!r.ok)throw new Error("HTTP "+r.status);
+ const b=new Uint8Array(await r.arrayBuffer());
+ const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.subarray(0,12),additionalData:utf8.encode(name)},KEY,b.subarray(12));
+ return new Uint8Array(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())}
+const decJSON=async n=>JSON.parse(text.decode(await dec(n)));
+document.getElementById("gate").onsubmit=async e=>{e.preventDefault();
+ const msg=document.getElementById("gmsg");msg.textContent=tx("opening");
+ try{
+  META=await(await fetch("meta.json",{cache:"no-store"})).json();
+  const base=await crypto.subtle.importKey("raw",utf8.encode(document.getElementById("pw").value.trim()),"PBKDF2",false,["deriveKey"]);
+  KEY=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:Uint8Array.from(atob(META.salt),c=>c.charCodeAt(0)),iterations:META.iter},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  window.AGG=await decJSON("agg")}
+ catch(err){msg.textContent=err.name==="OperationError"?tx("wrong"):tx("cannot")+err.message;return}
+ document.getElementById("home").remove();document.getElementById("app").hidden=false;
+ const s=document.createElement("script");s.textContent=document.getElementById("code").textContent;document.body.appendChild(s)};
+</script></body></html>
